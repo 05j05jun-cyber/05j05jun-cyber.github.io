@@ -127,6 +127,79 @@ h1, h2, h3, h4 { font-weight: 700; text-transform: uppercase; letter-spacing: -0
 .loading-spinner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; border: 3px solid #fff; border-color: #fff rgba(255,255,255,0.3) rgba(255,255,255,0.3); border-radius: 50%; animation: spin 1s ease-in-out infinite; z-index: 999; display: none; }
 
 @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* Responsive Design - Tablet */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 80px; }
+    .hero-subtitle { font-size: 24px; }
+    .hero-title-box { grid-column: 1 / 8; padding: 40px; }
+    .hero-graphic { grid-column: 8 / -1; }
+    .bauhaus-circle { width: 300px; height: 300px; left: -150px; }
+    .bauhaus-tri { border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 173px solid var(--primary-yellow); }
+    .bauhaus-rect { width: 80px; height: 200px; }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-card:nth-child(3n) { border-right: 1px solid var(--grid-line); }
+    .project-card:nth-child(2n) { border-right: none; }
+    .exp-item { grid-template-columns: 150px 1fr; gap: 20px; }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 768px) {
+    .hero-section { min-height: auto; grid-template-columns: 1fr; }
+    .hero-title-box { grid-column: 1 / -1; padding: 30px 20px; }
+    .hero-title { font-size: 56px; }
+    .hero-subtitle { font-size: 18px; margin-bottom: 30px; }
+    .hero-contact { flex-direction: column; gap: 15px; font-size: 14px; }
+    .hero-graphic { grid-column: 1 / -1; min-height: 250px; }
+    .bauhaus-circle { width: 200px; height: 200px; left: -100px; top: 50%; transform: translateY(-50%); }
+    .bauhaus-tri { border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 104px solid var(--primary-yellow); bottom: 50px; right: 20px; }
+    .bauhaus-rect { width: 50px; height: 150px; top: 20px; right: 20px; }
+
+    .section-container { grid-template-columns: 1fr; }
+    .section-label { grid-column: 1 / -1; padding: 20px; font-size: 18px; }
+    .content-area { grid-column: 1 / -1; padding: 30px 20px; }
+    .about-text { font-size: 16px; }
+
+    .exp-item { grid-template-columns: 1fr; gap: 10px; }
+    .exp-date { font-size: 14px; }
+    .exp-details h3 { font-size: 16px; }
+    .exp-details p { font-size: 14px; }
+
+    .skills-grid { grid-template-columns: 1fr; gap: 30px; }
+    .skill-tag { font-size: 13px; padding: 6px 12px; }
+
+    .projects-header { padding: 40px 20px; font-size: 32px; }
+    .project-group-title { padding: 20px; font-size: 18px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .project-group-date { font-size: 14px; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card { border-right: none !important; aspect-ratio: 1 / 1.2; }
+    .project-info { padding: 16px; }
+    .project-title { font-size: 16px; }
+    .project-desc { font-size: 13px; }
+
+    .footer { flex-direction: column; gap: 30px; padding: 40px 20px; }
+    .footer-logo { font-size: 24px; }
+
+    .lightbox-btn { width: 44px; height: 44px; }
+    .lightbox-btn i { font-size: 24px; }
+    .btn-prev { left: 15px; }
+    .btn-next { right: 15px; }
+    .btn-close { top: 15px; right: 15px; }
+    .lightbox-image { max-width: 95%; }
+}
+
+/* Responsive Design - Small Mobile */
+@media (max-width: 480px) {
+    .hero-title { font-size: 44px; }
+    .hero-subtitle { font-size: 16px; }
+    .hero-graphic { min-height: 200px; }
+    .bauhaus-circle { width: 150px; height: 150px; left: -75px; }
+    .bauhaus-tri { border-left: 40px solid transparent; border-right: 40px solid transparent; border-bottom: 69px solid var(--primary-yellow); }
+    .bauhaus-rect { width: 40px; height: 100px; }
+    .projects-header { font-size: 24px; }
+    .project-group-title { font-size: 16px; }
+}
     </style>
 </head>
 <body>

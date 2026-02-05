@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林武俊 Jun - Product Designer Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+:root { --bg-color: #f4f4f4; --text-color: #1a1a1a; --primary-red: #d62828; --primary-yellow: #fcbf49; --primary-blue: #003049; --accent-gray: #e0e0e0; --grid-line: #ccc; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; max-width: 1920px; margin: 0 auto; overflow-x: hidden; }
+
+h1, h2, h3, h4 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; }
+
+.grid-container { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; border-left: 1px solid var(--grid-line); border-right: 1px solid var(--grid-line); position: relative; }
+
+.grid-line-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: grid; grid-template-columns: repeat(12, 1fr); z-index: 0; }
+
+.grid-line-overlay div { border-right: 1px solid rgba(0, 0, 0, 0.05); height: 100%; }
+
+.grid-line-overlay div:last-child { border-right: none; }
+
+.hero-section { grid-column: 1 / -1; min-height: 90vh; display: grid; grid-template-columns: repeat(12, 1fr); border-bottom: 2px solid #000; position: relative; background-color: #fff; overflow: hidden; }
+
+.hero-title-box { grid-column: 2 / 9; display: flex; flex-direction: column; justify-content: center; padding: 60px; z-index: 2; }
+
+.hero-title { font-size: 120px; line-height: 0.9; font-weight: 900; margin-bottom: 20px; color: #000; mix-blend-mode: multiply; }
+
+.hero-subtitle { font-size: 32px; font-weight: 400; letter-spacing: 2px; margin-bottom: 40px; }
+
+.hero-contact { font-size: 16px; margin-top: auto; display: flex; gap: 40px; }
+
+.hero-contact-item { display: flex; align-items: center; gap: 10px; }
+
+.hero-graphic { grid-column: 9 / -1; background-color: var(--primary-red); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+.bauhaus-circle { width: 400px; height: 400px; background-color: #fff; border-radius: 50%; position: absolute; left: -200px; }
+
+.bauhaus-tri { width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-bottom: 260px solid var(--primary-yellow); position: absolute; bottom: 100px; right: 50px; transform: rotate(15deg); }
+
+.bauhaus-rect { width: 100px; height: 300px; background-color: var(--primary-blue); position: absolute; top: 50px; right: 50px; }
+
+.section-container { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); border-bottom: 1px solid var(--grid-line); }
+
+.section-label { grid-column: 1 / 3; padding: 40px; font-size: 24px; font-weight: 700; background-color: #000; color: #fff; display: flex; align-items: flex-start; text-transform: uppercase; }
+
+.content-area { grid-column: 3 / -1; padding: 60px; background-color: #fff; position: relative; }
+
+.about-text { font-size: 20px; max-width: 800px; line-height: 1.8; margin-bottom: 40px; }
+
+.exp-item { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid #eee; display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+
+.exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.exp-date { font-weight: 700; font-size: 16px; color: var(--primary-blue); }
+
+.exp-details h3 { font-size: 20px; margin-bottom: 5px; }
+
+.exp-details p { font-size: 16px; color: #666; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+
+.skill-category h3 { margin-bottom: 20px; font-size: 18px; border-bottom: 2px solid var(--primary-yellow); padding-bottom: 10px; display: inline-block; }
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.skill-tag { background-color: #f0f0f0; padding: 8px 16px; border-radius: 20px; font-size: 14px; transition: all 0.3s ease; }
+
+.skill-tag:hover { background-color: var(--primary-blue); color: #fff; }
+
+.projects-header { grid-column: 1 / -1; padding: 60px 40px; font-size: 48px; background-color: var(--primary-yellow); color: #000; border-bottom: 1px solid #000; }
+
+.project-group-title { grid-column: 1 / -1; padding: 40px; font-size: 28px; background-color: #f9f9f9; border-bottom: 1px solid var(--grid-line); border-left: 10px solid var(--primary-blue); display: flex; justify-content: space-between; align-items: center; }
+
+.project-group-date { font-size: 18px; color: #666; font-weight: 400; }
+
+.projects-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--grid-line); }
+
+.project-card { border-right: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line); background-color: #fff; transition: transform 0.3s ease; position: relative; overflow: hidden; aspect-ratio: 1 / 1.3; display: flex; flex-direction: column; }
+
+.project-card:nth-child(3n) { border-right: none; }
+
+.project-image-container { flex: 1; overflow: hidden; position: relative; cursor: pointer; background-color: #eee; }
+
+.project-image-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+
+.project-image-container:hover img { transform: scale(1.05); }
+
+.project-info { padding: 24px; background-color: #fff; border-top: 1px solid #eee; z-index: 1; }
+
+.project-title { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+
+.project-desc { font-size: 14px; color: #666; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.image-indicator-small { position: absolute; top: 15px; right: 15px; background: rgba(0, 0, 0, 0.6); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 12px; pointer-events: none; }
+
+.footer { grid-column: 1 / -1; padding: 80px 40px; background-color: #1a1a1a; color: #fff; display: flex; justify-content: space-between; align-items: flex-start; }
+
+.footer-logo { font-size: 32px; font-weight: 900; border: 2px solid #fff; padding: 10px 20px; }
+
+.footer-info p { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+
+.lightbox { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.95); backdrop-filter: blur(5px); opacity: 0; transition: opacity 0.3s ease; }
+
+.lightbox.active { display: flex; opacity: 1; }
+
+.lightbox-content-wrapper { position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+
+.lightbox-image { max-width: 90%; max-height: 90vh; object-fit: contain; user-select: none; cursor: zoom-out; transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+
+.lightbox-btn { position: absolute; background: rgba(255, 255, 255, 0.1); color: white; border: none; cursor: pointer; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease, transform 0.2s ease; z-index: 1001; }
+
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.1); }
+
+.lightbox-btn i { font-size: 32px; }
+
+.btn-prev { left: 40px; }
+
+.btn-next { right: 40px; }
+
+.btn-close { top: 30px; right: 40px; }
+
+.lightbox-counter { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: white; font-size: 16px; letter-spacing: 2px; background: rgba(255, 255, 255, 0.1); padding: 8px 20px; border-radius: 20px; }
+
+.loading-spinner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; border: 3px solid #fff; border-color: #fff rgba(255,255,255,0.3) rgba(255,255,255,0.3); border-radius: 50%; animation: spin 1s ease-in-out infinite; z-index: 999; display: none; }
+
+@keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+        <div class="grid-line-overlay">
+            <div></div><div></div><div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div><div></div><div></div>
+        </div>
+
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <div class="hero-title-box">
+                <h1 class="hero-title">JUN<br>LIN</h1>
+                <h2 class="hero-subtitle">PRODUCT DESIGNER<br>BASED IN CHINA</h2>
+                <div class="hero-contact">
+                    <div class="hero-contact-item"><i class="ri-mail-line"></i> 2226485179@qq.com</div>
+                    <div class="hero-contact-item"><i class="ri-phone-line"></i> 13169685771</div>
+                    <div class="hero-contact-item"><i class="ri-wechat-line"></i> LWJ0514-</div>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <div class="bauhaus-circle"></div>
+                <div class="bauhaus-tri"></div>
+                <div class="bauhaus-rect"></div>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section class="section-container">
+            <div class="section-label">01 / About</div>
+            <div class="content-area">
+                <p class="about-text">
+                    我热爱设计和与项目相关的一切。我以理性和务实的方式对待设计，试图用最简单和最实用的方式解决问题。作为一名产品设计师，我也特别注意形式方面，对我的作品有一种强迫性的关注。我的设计哲学深受包豪斯主义影响：形式追随功能。
+                </p>
+                <div style="font-size: 16px; color: #666; margin-top: 20px;">
+                    <strong>教育背景:</strong> 北京理工大学珠海学院 - 产品设计专业
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section-container">
+            <div class="section-label">02 / Experience</div>
+            <div class="content-area">
+                <div class="exp-item">
+                    <div class="exp-date">2024.06 - 2026.01</div>
+                    <div class="exp-details">
+                        <h3>产品设计师 | 深圳米乔人因科技有限公司</h3>
+                        <p>人体工学产品设计与开发</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-date">2023.07 - 2024.03</div>
+                    <div class="exp-details">
+                        <h3>产品设计师 | 珠海无即所有科技有限公司</h3>
+                        <p>家具产品设计与开发</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-date">2022.04 - 2023.06</div>
+                    <div class="exp-details">
+                        <h3>管理岗位 | 珠海易生活Plan A工作室</h3>
+                        <p>生活产品设计与研发</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-date">2022.07 - 2022.09</div>
+                    <div class="exp-details">
+                        <h3>实习生 | 深圳市上善工业设计有限公司</h3>
+                        <p>产品设计与开发</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-date">2020.03 - 2021.09</div>
+                    <div class="exp-details">
+                        <h3>设计助理 | 珠海博锐工业设计有限公司</h3>
+                        <p>居家灯具设计与开发</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section-container">
+            <div class="section-label">03 / Skills</div>
+            <div class="content-area">
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Design Capability</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">用户研究</span>
+                            <span class="skill-tag">概念构思</span>
+                            <span class="skill-tag">CMF</span>
+                            <span class="skill-tag">手工模型</span>
+                            <span class="skill-tag">三维成型</span>
+                            <span class="skill-tag">情景分析</span>
+                            <span class="skill-tag">草图绘制</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Software</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Rhino 7</span>
+                            <span class="skill-tag">Keyshot 11</span>
+                            <span class="skill-tag">Illustrator</span>
+                            <span class="skill-tag">Photoshop</span>
+                            <span class="skill-tag">Indesign</span>
+                            <span class="skill-tag">Procreate</span>
+                            <span class="skill-tag">Office</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section Header -->
+        <div class="projects-header">04 / Selected Works</div>
+
+        <!-- Project Group 1 -->
+        <div class="project-group-title">
+            <span>深圳米乔人因科技有限公司</span>
+            <span class="project-group-date">2024.06 - 2026.01</span>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/ir2Ns0y26HK8V2a5.jpg" alt="米乔星空护脊椅">
+                    <div class="image-indicator-small"><i class="ri-image-2-fill"></i> 2</div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">米乔星空护脊椅</h3>
+                    <p class="project-desc">升级与延伸设计，控制成本并兼顾美观，符合人体工学。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/6yK1J9t11JNVt6tx.jpg" alt="米乔护颈枕">
+                    <div class="image-indicator-small"><i class="ri-image-2-fill"></i> 3</div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">米乔护颈枕</h3>
+                    <p class="project-desc">经过反复推敲设计符合人体工学，适合多场景使用。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/ZjR2L7NDgbx5cMPg.jpg" alt="米乔腰靠星空版">
+                    <div class="image-indicator-small"><i class="ri-image-2-fill"></i> 4</div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">米乔腰靠星空版</h3>
+                    <p class="project-desc">比传统叶片更大，可DIY配饰，设计了可拆卸海绵垫。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Group 2 -->
+        <div class="project-group-title">
+            <span>珠海无即所有科技有限公司</span>
+            <span class="project-group-date">2023.07 - 2024.03</span>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/VuMvLsWiJhthxphB.jpg" alt="置物架小推车">
+                    <div class="image-indicator-small"><i class="ri-image-2-fill"></i> 2</div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">置物架小推车</h3>
+                    <p class="project-desc">兼顾多场景使用与简易安装的新置物架开发。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/ceGnqdxgRl39BWFV.jpg" alt="格子架">
+                    <div class="image-indicator-small"><i class="ri-image-2-fill"></i> 2</div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">格子架</h3>
+                    <p class="project-desc">可定制大小的组合书架，方便安装。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/z75LTalqgDBsD0yg.jpg" alt="不锈钢挂衣架子">
+                    <div class="image-indicator-small"><i class="ri-image-2-fill"></i> 3</div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">不锈钢挂衣架子</h3>
+                    <p class="project-desc">模块化设计，自由增加长度，两种深度定制。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Group 3 -->
+        <div class="project-group-title">
+            <span>实习期间项目</span>
+            <span class="project-group-date">2020 - 2023</span>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/FwGJtUnxD8K1CqQ1.jpg" alt="E-psio 奶瓶">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">E-psio 奶瓶</h3>
+                    <p class="project-desc">极简主义婴儿用品设计，注重功能与美观。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/o2r4iiY3djz0wNBh.jpg" alt="交互式音乐魔方音响">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">交互式音乐魔方音响</h3>
+                    <p class="project-desc">立方体造型，魔方交互特性。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/o7dinfUpr7C1DY6z.jpg" alt="仿灯具设计">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">仿灯具设计</h3>
+                    <p class="project-desc">球形桌面装饰灯，同心圆纹理设计。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/6XEh6y2CnpAxVOIs.jpg" alt="磨砂透明旅行箱">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">磨砂透明旅行箱</h3>
+                    <p class="project-desc">时尚与隐私保护兼顾的透明箱体。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/SvLycLtlkOfd0X1i.jpg" alt="极简无线耳机">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">极简无线耳机</h3>
+                    <p class="project-desc">米白粉配色，流线型设计。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/85R0kCTRfiNatlOB.jpg" alt="模块化无线耳塞">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">模块化无线耳塞</h3>
+                    <p class="project-desc">深灰金属质感，可替换装饰片。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="https://a.lovart.ai/artifacts/user/v6C9Pm4WMuqtts46.jpg" alt="陨石吊灯">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">陨石吊灯</h3>
+                    <p class="project-desc">球形工业风，镂空光影设计。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-logo">JUN.</div>
+            <div class="footer-info">
+                <p>Designed with rationality.</p>
+                <p>© 2026 Lin Wujun. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Lightbox Structure -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-btn btn-close"><i class="ri-close-line"></i></button>
+        <button class="lightbox-btn btn-prev" style="display: none;"><i class="ri-arrow-left-line"></i></button>
+        <button class="lightbox-btn btn-next" style="display: none;"><i class="ri-arrow-right-line"></i></button>
+        <div class="lightbox-content-wrapper" id="lightboxWrapper">
+             <div class="loading-spinner" id="loadingSpinner" style="display: none;"></div>
+             <img id="lightboxImage" class="lightbox-image" src="" alt="Full Screen View">
+        </div>
+        <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+    </div>
+
+    <script>
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const btnClose = document.querySelector('.btn-close');
+    const btnPrev = document.querySelector('.btn-prev');
+    const btnNext = document.querySelector('.btn-next');
+
+    const projectCards = document.querySelectorAll('.project-image-container');
+
+    projectCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const img = this.querySelector('img');
+            if (img) {
+                lightboxImage.src = img.src;
+                lightbox.classList.add('active');
+                btnPrev.style.display = 'none';
+                btnNext.style.display = 'none';
+                lightboxCounter.textContent = '1 / 1';
+            }
+        });
+    });
+
+    btnClose.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+        lightboxImage.src = '';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-content-wrapper')) {
+            lightbox.classList.remove('active');
+            lightboxImage.src = '';
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            lightbox.classList.remove('active');
+            lightboxImage.src = '';
+        }
+    });
+    </script>
+
+</body>
+</html>
